@@ -1,0 +1,113 @@
+.container-fluid {
+    padding: 2.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-weight: 800;
+    font-size: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.card {
+    overflow: hidden;
+    animation-duration: 8s;
+}
+
+.card-body h6 {
+    font-size: 0.75rem;
+}
+
+.card-body h3 {
+    font-size: 2.75rem;
+    margin-top: 0.5rem;
+}
+
+.stat-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.stat-icon::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 16px;
+    padding: 2px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.5), rgba(236, 72, 153, 0.5));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.stat-icon i {
+    font-size: 2rem;
+    margin: 0;
+    filter: drop-shadow(0 0 10px currentColor);
+}
+
+.bg-primary-gradient {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.bg-success-gradient {
+    background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.bg-info-gradient {
+    background: linear-gradient(135deg, #06b6d4, #0891b2);
+}
+
+.bg-danger-gradient {
+    background: linear-gradient(135deg, #f43f5e, #dc2626);
+}
+
+.appointment-item {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.appointment-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #8b5cf6, #ec4899);
+}
+
+.date-badge {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    color: white;
+    padding: 1.25rem;
+    border-radius: 16px;
+    text-align: center;
+    min-width: 80px;
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+}
+
+.date-badge .day {
+    font-size: 2rem;
+    font-weight: 800;
+    display: block;
+    line-height: 1;
+}
+
+.date-badge .month {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 0.25rem;
+}

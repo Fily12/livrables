@@ -1,0 +1,83 @@
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-md-8">
+            <h1 class="mb-4"><i class="bi bi-calendar-event"></i> Demander un Rendez-vous</h1>
+            
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <form id="demandeRVForm">
+                        <div class="mb-4">
+                            <label for="patient" class="form-label"><i class="bi bi-person"></i> Patient</label>
+                            <select class="form-select" id="patient" required>
+                                <option value="">-- Sélectionnez un patient --</option>
+                                <option value="PAT-001">Jean Dupont (PAT-001)</option>
+                                <option value="PAT-002">Marie Martin (PAT-002)</option>
+                                <option value="PAT-003">Pierre Bernard (PAT-003)</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="specialite" class="form-label"><i class="bi bi-stethoscope"></i> Spécialité</label>
+                            <select class="form-select" id="specialite" required>
+                                <option value="">-- Sélectionnez une spécialité --</option>
+                                <option value="Generaliste">Médecin Généraliste</option>
+                                <option value="Cardiologue">Cardiologue</option>
+                                <option value="Dermatologue">Dermatologue</option>
+                                <option value="Oculiste">Oculiste</option>
+                                <option value="ORL">ORL</option>
+                                <option value="Psychiatre">Psychiatre</option>
+                                <option value="Chirurgien">Chirurgien</option>
+                                <option value="Pediatre">Pédiatre</option>
+                            </select>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label for="dateRV" class="form-label"><i class="bi bi-calendar"></i> Date du RV</label>
+                                <input type="date" class="form-control" id="dateRV" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <label for="heureRV" class="form-label"><i class="bi bi-clock"></i> Heure du RV</label>
+                                <input type="time" class="form-control" id="heureRV" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="motif" class="form-label"><i class="bi bi-file-text"></i> Motif de la Consultation</label>
+                            <textarea class="form-control" id="motif" rows="4" placeholder="Décrivez le motif de votre consultation..."></textarea>
+                        </div>
+
+                        <div class="alert alert-info" role="alert">
+                            <i class="bi bi-info-circle"></i> <strong>Statut:</strong> Votre demande sera enregistrée avec le statut "En attente" et examinée par le médecin.
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a routerLink="/dash" class="btn btn-secondary"><i class="bi bi-x-circle"></i> Annuler</a>
+                            <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle"></i> Soumettre la Demande</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-light">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-lightbulb"></i> Aide</h5>
+                    <p class="card-text small text-muted">
+                        Remplissez le formulaire ci-contre pour demander un rendez-vous auprès d'un spécialiste.
+                    </p>
+                    <hr>
+                    <h6 class="card-subtitle mb-3 fw-bold">Comment cela fonctionne:</h6>
+                    <ol class="list-unstyled small">
+                        <li><i class="bi bi-circle-fill"></i> <strong>1.</strong> Sélectionnez un patient</li>
+                        <li><i class="bi bi-circle-fill"></i> <strong>2.</strong> Choisissez la spécialité</li>
+                        <li><i class="bi bi-circle-fill"></i> <strong>3.</strong> Définissez la date et heure</li>
+                        <li><i class="bi bi-circle-fill"></i> <strong>4.</strong> Attendez la confirmation</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

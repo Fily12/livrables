@@ -1,0 +1,47 @@
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <a class="brand" routerLink="/dash">
+            <i class="bi bi-heart-pulse-fill"></i>
+            <span>MediCare</span>
+        </a>
+    </div>
+    
+    <nav class="sidebar-nav">
+        <a class="nav-item" routerLink="/dash" routerLinkActive="active">
+            <i class="bi bi-speedometer2"></i>
+            <span>Tableau de bord</span>
+        </a>
+        <a class="nav-item" href="#">
+            <i class="bi bi-person-plus"></i>
+            <span>Nouveau Patient</span>
+        </a>
+        <a class="nav-item" routerLink="/form-demande" routerLinkActive="active">
+            <i class="bi bi-calendar-event"></i>
+            <span>Demander RV</span>
+        </a>
+        <a class="nav-item" routerLink="/list-demande" routerLinkActive="active">
+            <i class="bi bi-list-check"></i>
+            <span>Mes Demandes</span>
+        </a>
+        <a class="nav-item" href="#">
+            <i class="bi bi-calendar-check"></i>
+            <span>Mes RV</span>
+        </a>
+    </nav>
+    
+    <div class="sidebar-footer">
+        <div class="user-menu">
+            <button class="user-btn" type="button" data-bs-toggle="dropdown">
+                <i class="bi bi-person-circle"></i>
+                <span>Patient</span>
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#"><i class="bi bi-people"></i> Mes Informations</a></li>
+                <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> Paramètres</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right"></i> Déconnexion</a></li>
+            </ul>
+        </div>
+    </div>
+</aside>
+

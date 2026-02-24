@@ -1,0 +1,56 @@
+.container-fluid {
+    padding: 2.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-weight: 800;
+    font-size: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.75rem;
+}
+
+.form-label i {
+    color: #8b5cf6;
+    margin-right: 0.5rem;
+}
+
+.card.bg-light {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(236, 72, 153, 0.05)) !important;
+    border: 1px solid rgba(139, 92, 246, 0.15);
+}
+
+.card-title {
+    color: #8b5cf6;
+    font-weight: 700;
+}
+
+.card-text {
+    color: #64748b;
+}
+
+.card-subtitle {
+    color: #475569;
+}
+
+.list-unstyled li {
+    margin-bottom: 0.75rem;
+    color: #64748b;
+}
+
+.list-unstyled li i {
+    color: #8b5cf6;
+    font-size: 0.5rem;
+    margin-right: 0.75rem;
+}
+
+hr {
+    border-color: rgba(139, 92, 246, 0.15);
+    opacity: 1;
+}
