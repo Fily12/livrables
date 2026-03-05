@@ -28,7 +28,6 @@ body {
     background: #ffffff;
     color: #1e293b;
     overflow-x: hidden;
-    margin-left: 280px;
 }
 
 body::before {

@@ -1,0 +1,52 @@
+<div class="register-container">
+    <div class="register-card card border-0 shadow-sm">
+        <div class="card-body p-5">
+            <div class="text-center mb-4">
+                <i class="bi bi-person-plus-fill" style="font-size: 3rem; background: linear-gradient(135deg, #8b5cf6, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                <h2 class="mt-3 mb-2">Créer un compte</h2>
+                <p class="text-muted">Inscrivez-vous pour prendre rendez-vous</p>
+            </div>
+
+            <form>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nom</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Prénom</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Téléphone</label>
+                    <input type="tel" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Mot de passe</label>
+                    <input type="password" class="form-control" required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Confirmer le mot de passe</label>
+                    <input type="password" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mb-3">
+                    <i class="bi bi-person-plus"></i> Créer mon compte
+                </button>
+
+                <div class="text-center">
+                    <p class="text-muted">Déjà un compte ? <a routerLink="/login" class="text-decoration-none">Se connecter</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

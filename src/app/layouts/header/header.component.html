@@ -1,13 +1,13 @@
 <aside class="sidebar">
     <div class="sidebar-header">
-        <a class="brand" routerLink="/dash">
+        <a class="brand" routerLink="/private/dash">
             <i class="bi bi-heart-pulse-fill"></i>
             <span>MediCare</span>
         </a>
     </div>
     
     <nav class="sidebar-nav">
-        <a class="nav-item" routerLink="/dash" routerLinkActive="active">
+        <a class="nav-item" routerLink="/private/dash" routerLinkActive="active">
             <i class="bi bi-speedometer2"></i>
             <span>Tableau de bord</span>
         </a>
@@ -15,11 +15,11 @@
             <i class="bi bi-person-plus"></i>
             <span>Nouveau Patient</span>
         </a>
-        <a class="nav-item" routerLink="/form-demande" routerLinkActive="active">
+        <a class="nav-item" routerLink="/private/form-demande" routerLinkActive="active">
             <i class="bi bi-calendar-event"></i>
             <span>Demander RV</span>
         </a>
-        <a class="nav-item" routerLink="/list-demande" routerLinkActive="active">
+        <a class="nav-item" routerLink="/private/list-demande" routerLinkActive="active">
             <i class="bi bi-list-check"></i>
             <span>Mes Demandes</span>
         </a>
@@ -39,7 +39,7 @@
                 <li><a class="dropdown-item" href="#"><i class="bi bi-people"></i> Mes Informations</a></li>
                 <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> Paramètres</a></li>
                 <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right"></i> Déconnexion</a></li>
+                <li><a class="dropdown-item" (click)="logout()"><i class="bi bi-box-arrow-right"></i> Déconnexion</a></li>
             </ul>
         </div>
     </div>

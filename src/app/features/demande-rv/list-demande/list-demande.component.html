@@ -1,7 +1,7 @@
 <div class="container-fluid py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="mb-0">Mes Demandes de rendez-vous</h1>
-        <a routerLink="/form-demande" class="btn btn-primary">
+        <a routerLink="/private/form-demande" class="btn btn-primary">
             <i class="bi bi-plus-circle"></i> Nouvelle demande
         </a>
     </div>
@@ -45,33 +45,11 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>Cardiologue</td>
-                            <td>25/01/2024</td>
-                            <td>14:30</td>
-                            <td><span class="badge bg-warning">En attente</span></td>
-                            <td>
-                                <button class="btn btn-sm btn-outline-primary">
-                                    <i class="bi bi-eye"></i> Voir
-                                </button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Dermatologue</td>
-                            <td>20/01/2024</td>
-                            <td>10:00</td>
-                            <td><span class="badge bg-success">Accepté</span></td>
-                            <td>
-                                <button class="btn btn-sm btn-outline-primary">
-                                    <i class="bi bi-eye"></i> Voir
-                                </button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Médecin Généraliste</td>
-                            <td>18/01/2024</td>
-                            <td>16:00</td>
-                            <td><span class="badge bg-danger">Refusé</span></td>
+                        <tr *ngFor="let demande of demandes; trackBy: trackByDemande">
+                            <td>{{ demande.specialite }}</td>
+                            <td>{{ demande.dateDemande | date:'dd/MM/yyyy' }}</td>
+                            <td>{{ demande.heure }}</td>
+                            <td><span class="badge" [ngClass]="getStatutClass(demande.statut)">{{ demande.statut }}</span></td>
                             <td>
                                 <button class="btn btn-sm btn-outline-primary">
                                     <i class="bi bi-eye"></i> Voir

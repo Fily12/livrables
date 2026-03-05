@@ -1,0 +1,17 @@
+.register-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.register-card {
+    max-width: 600px;
+    width: 100%;
+}
+
+h2 {
+    font-weight: 700;
+    color: #1e293b;
+}
