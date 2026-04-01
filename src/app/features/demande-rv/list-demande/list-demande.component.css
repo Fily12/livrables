@@ -68,6 +68,7 @@ h1 {
     font-weight: 600;
     padding: 0.5rem 1rem;
     transition: all 0.3s ease;
+    cursor: pointer;
 }
 
 .page-link:hover {
@@ -84,4 +85,75 @@ h1 {
 
 .page-item.disabled .page-link {
     opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 24px;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.btn-close-custom {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.btn-close-custom:hover {
+    transform: rotate(90deg);
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #64748b;
+}
+
+.detail-label i {
+    color: #8b5cf6;
+    margin-right: 0.5rem;
+}
+
+.detail-value {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.card-footer {
+    background: transparent;
+    border-top: 1px solid rgba(139, 92, 246, 0.1);
+    padding: 1rem 1.5rem;
 }
