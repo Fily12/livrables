@@ -19,19 +19,13 @@
                                 <label class="form-label"><i class="bi bi-person"></i> Nom</label>
                                 <input type="text" class="form-control" formControlName="nom"
                                     [class.is-invalid]="isInvalid('nom')" placeholder="Entrez le nom">
-                                <div class="invalid-feedback" *ngIf="isInvalid('nom')">
-                                    <span *ngIf="patientForm.get('nom')?.errors?.['required']">Le nom est requis</span>
-                                    <span *ngIf="patientForm.get('nom')?.errors?.['minlength']">Minimum 2 caractères</span>
-                                </div>
+                                <div class="invalid-feedback" *ngIf="isInvalid('nom')">{{ getError('nom') }}</div>
                             </div>
                             <div class="col-md-6 mb-4">
                                 <label class="form-label"><i class="bi bi-person"></i> Prénom</label>
                                 <input type="text" class="form-control" formControlName="prenom"
                                     [class.is-invalid]="isInvalid('prenom')" placeholder="Entrez le prénom">
-                                <div class="invalid-feedback" *ngIf="isInvalid('prenom')">
-                                    <span *ngIf="patientForm.get('prenom')?.errors?.['required']">Le prénom est requis</span>
-                                    <span *ngIf="patientForm.get('prenom')?.errors?.['minlength']">Minimum 2 caractères</span>
-                                </div>
+                                <div class="invalid-feedback" *ngIf="isInvalid('prenom')">{{ getError('prenom') }}</div>
                             </div>
                         </div>
 
@@ -39,37 +33,28 @@
                             <label class="form-label"><i class="bi bi-envelope"></i> Email</label>
                             <input type="email" class="form-control" formControlName="email"
                                 [class.is-invalid]="isInvalid('email')" placeholder="exemple@email.com">
-                            <div class="invalid-feedback" *ngIf="isInvalid('email')">
-                                <span *ngIf="patientForm.get('email')?.errors?.['required']">L'email est requis</span>
-                                <span *ngIf="patientForm.get('email')?.errors?.['email']">Email invalide</span>
-                            </div>
+                            <div class="invalid-feedback" *ngIf="isInvalid('email')">{{ getError('email') }}</div>
                         </div>
 
                         <div class="mb-4">
                             <label class="form-label"><i class="bi bi-phone"></i> Téléphone</label>
                             <input type="tel" class="form-control" formControlName="telephone"
                                 [class.is-invalid]="isInvalid('telephone')" placeholder="+221 77 000 00 00">
-                            <div class="invalid-feedback" *ngIf="isInvalid('telephone')">
-                                Le téléphone est requis
-                            </div>
+                            <div class="invalid-feedback" *ngIf="isInvalid('telephone')">{{ getError('telephone') }}</div>
                         </div>
 
                         <div class="mb-4">
                             <label class="form-label"><i class="bi bi-calendar"></i> Date de naissance</label>
                             <input type="date" class="form-control" formControlName="dateNaissance"
                                 [class.is-invalid]="isInvalid('dateNaissance')">
-                            <div class="invalid-feedback" *ngIf="isInvalid('dateNaissance')">
-                                La date de naissance est requise
-                            </div>
+                            <div class="invalid-feedback" *ngIf="isInvalid('dateNaissance')">{{ getError('dateNaissance') }}</div>
                         </div>
 
                         <div class="mb-4">
                             <label class="form-label"><i class="bi bi-geo-alt"></i> Adresse</label>
                             <textarea class="form-control" formControlName="adresse" rows="3"
                                 [class.is-invalid]="isInvalid('adresse')" placeholder="Entrez l'adresse"></textarea>
-                            <div class="invalid-feedback" *ngIf="isInvalid('adresse')">
-                                L'adresse est requise
-                            </div>
+                            <div class="invalid-feedback" *ngIf="isInvalid('adresse')">{{ getError('adresse') }}</div>
                         </div>
 
                         <div class="row">
@@ -77,18 +62,13 @@
                                 <label class="form-label"><i class="bi bi-person-badge"></i> Nom d'utilisateur</label>
                                 <input type="text" class="form-control" formControlName="username"
                                     [class.is-invalid]="isInvalid('username')" placeholder="Nom d'utilisateur">
-                                <div class="invalid-feedback" *ngIf="isInvalid('username')">
-                                    Le nom d'utilisateur est requis
-                                </div>
+                                <div class="invalid-feedback" *ngIf="isInvalid('username')">{{ getError('username') }}</div>
                             </div>
                             <div class="col-md-6 mb-4">
                                 <label class="form-label"><i class="bi bi-lock"></i> Mot de passe</label>
                                 <input type="password" class="form-control" formControlName="password"
                                     [class.is-invalid]="isInvalid('password')" placeholder="Mot de passe">
-                                <div class="invalid-feedback" *ngIf="isInvalid('password')">
-                                    <span *ngIf="patientForm.get('password')?.errors?.['required']">Le mot de passe est requis</span>
-                                    <span *ngIf="patientForm.get('password')?.errors?.['minlength']">Minimum 6 caractères</span>
-                                </div>
+                                <div class="invalid-feedback" *ngIf="isInvalid('password')">{{ getError('password') }}</div>
                             </div>
                         </div>
 

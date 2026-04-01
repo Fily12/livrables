@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Subscription } from 'rxjs';
 import { PatientService } from '../../../services/patient.service';
+import { AppValidators } from '../../../shared/validators/app.validators';
 
 @Component({
   selector: 'app-create-patient',
@@ -11,21 +13,26 @@ import { PatientService } from '../../../services/patient.service';
   templateUrl: './create-patient.component.html',
   styleUrl: './create-patient.component.css'
 })
-export class CreatePatientComponent {
+export class CreatePatientComponent implements OnDestroy {
   patientForm: FormGroup;
   successMessage = '';
+  private sub!: Subscription;
 
   constructor(private fb: FormBuilder, private patientService: PatientService, private router: Router) {
     this.patientForm = this.fb.group({
-      nom:           ['', [Validators.required, Validators.minLength(2)]],
-      prenom:        ['', [Validators.required, Validators.minLength(2)]],
-      email:         ['', [Validators.required, Validators.email]],
-      telephone:     ['', Validators.required],
-      dateNaissance: ['', Validators.required],
+      nom:           ['', [Validators.required, AppValidators.nom()]],
+      prenom:        ['', [Validators.required, AppValidators.nom()]],
+      email:         ['', [Validators.required, AppValidators.email()]],
+      telephone:     ['', [Validators.required, AppValidators.telephone()]],
+      dateNaissance: ['', [Validators.required, AppValidators.dateNaissance()]],
       adresse:       ['', Validators.required],
-      username:      ['', Validators.required],
-      password:      ['', [Validators.required, Validators.minLength(6)]]
+      username:      ['', [Validators.required, Validators.minLength(3)]],
+      password:      ['', [Validators.required, AppValidators.motDePasse()]]
     });
+  }
+
+  ngOnDestroy(): void {
+    if (this.sub) this.sub.unsubscribe();
   }
 
   isInvalid(field: string): boolean {
@@ -33,10 +40,24 @@ export class CreatePatientComponent {
     return !!(control && control.invalid && control.touched);
   }
 
+  getError(field: string): string {
+    const errors = this.patientForm.get(field)?.errors;
+    if (!errors) return '';
+    if (errors['required'])      return 'Ce champ est requis';
+    if (errors['nom'])           return errors['nom'];
+    if (errors['emailInvalid'])  return errors['emailInvalid'];
+    if (errors['telephone'])     return errors['telephone'];
+    if (errors['motDePasse'])    return errors['motDePasse'];
+    if (errors['dateNaissance']) return errors['dateNaissance'];
+    if (errors['minlength'])     return `Minimum ${errors['minlength'].requiredLength} caractères`;
+    return 'Valeur invalide';
+  }
+
   onSubmit(): void {
     if (this.patientForm.valid) {
       const { password, ...patientData } = this.patientForm.value;
-      this.patientService.createPatient(patientData);
+      // Observable : appel service
+      this.patientService.create(patientData);
       this.successMessage = 'Patient créé avec succès !';
       setTimeout(() => this.router.navigate(['/private/dash']), 2000);
     } else {

@@ -17,6 +17,8 @@ export class PatientComponent implements OnInit {
   constructor(private patientService: PatientService) {}
 
   ngOnInit(): void {
-    this.currentUser = this.patientService.getCurrentUser();
+    this.patientService.getCurrentUser().subscribe(user => {
+      this.currentUser = user || null;
+    });
   }
 }

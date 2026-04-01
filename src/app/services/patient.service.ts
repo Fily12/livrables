@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { Patient } from '../models/patient.model';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class PatientService {
 
-  private patients: Patient[] = [
+  private patients$ = new BehaviorSubject<Patient[]>([
     {
       id: 1,
       nom: 'Diallo',
@@ -17,23 +17,21 @@ export class PatientService {
       adresse: 'Dakar, Sénégal',
       username: 'Fily'
     }
-  ];
+  ]);
 
-  getCurrentUser(): Patient | null {
-    const username = localStorage.getItem('username');
-    return this.patients.find(p => p.username === username) || this.patients[0];
+  getAll(): Observable<Patient[]> {
+    return this.patients$.asObservable();
   }
 
-  createPatient(patient: Omit<Patient, 'id'>): Patient {
-    const newPatient: Patient = {
-      ...patient,
-      id: this.patients.length + 1
-    };
-    this.patients.push(newPatient);
-    return newPatient;
+  getCurrentUser(): Observable<Patient | undefined> {
+    return this.patients$.pipe(
+      map(patients => patients[0])
+    );
   }
 
-  getAllPatients(): Patient[] {
-    return this.patients;
+  create(patient: Omit<Patient, 'id'>): void {
+    const current = this.patients$.getValue();
+    const newPatient: Patient = { ...patient, id: current.length + 1 };
+    this.patients$.next([...current, newPatient]);
   }
 }

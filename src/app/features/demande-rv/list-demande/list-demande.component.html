@@ -53,6 +53,7 @@
                             <td>{{ demande.heure }}</td>
                             <td><span class="badge" [ngClass]="getStatutClass(demande.statut)">{{ demande.statut }}</span></td>
                             <td>
+                                <!-- Communication : clic → parent passe demande à modal via Input -->
                                 <button class="btn btn-sm btn-outline-primary" (click)="voirDemande(demande)">
                                     <i class="bi bi-eye"></i> Voir
                                 </button>
@@ -65,56 +66,19 @@
                 </table>
             </div>
 
-            <!-- Pagination -->
-            <nav class="mt-4" *ngIf="totalPages > 1">
-                <ul class="pagination justify-content-center">
-                    <li class="page-item" [class.disabled]="currentPage === 1">
-                        <a class="page-link" (click)="goToPage(currentPage - 1)"><i class="bi bi-chevron-left"></i></a>
-                    </li>
-                    <li class="page-item" *ngFor="let page of pages; trackBy: trackByDemande"
-                        [class.active]="page === currentPage">
-                        <a class="page-link" (click)="goToPage(page)">{{ page }}</a>
-                    </li>
-                    <li class="page-item" [class.disabled]="currentPage === totalPages">
-                        <a class="page-link" (click)="goToPage(currentPage + 1)"><i class="bi bi-chevron-right"></i></a>
-                    </li>
-                </ul>
-            </nav>
-
-            <p class="text-muted text-center small mt-2">
-                {{ demandesFiltrees.length }} résultat(s) - Page {{ currentPage }} / {{ totalPages }}
-            </p>
+            <!-- Composant pagination partagé : Input/Output -->
+            <app-pagination
+                [totalItems]="demandesFiltrees.length"
+                [itemsPerPage]="itemsPerPage"
+                [currentPage]="currentPage"
+                (pageChange)="onPageChange($event)">
+            </app-pagination>
         </div>
     </div>
 </div>
 
-<!-- Modal Détail -->
-<div class="modal-overlay" *ngIf="selectedDemande" (click)="fermerDetail()">
-    <div class="modal-card card border-0 shadow-sm" (click)="$event.stopPropagation()">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="mb-0"><i class="bi bi-calendar-event"></i> Détail de la demande</h5>
-            <button class="btn-close-custom" (click)="fermerDetail()"><i class="bi bi-x-lg"></i></button>
-        </div>
-        <div class="card-body p-4">
-            <div class="detail-row">
-                <span class="detail-label"><i class="bi bi-stethoscope"></i> Spécialité</span>
-                <span class="detail-value">{{ selectedDemande.specialite }}</span>
-            </div>
-            <div class="detail-row">
-                <span class="detail-label"><i class="bi bi-calendar"></i> Date</span>
-                <span class="detail-value">{{ selectedDemande.dateDemande | date:'dd/MM/yyyy' }}</span>
-            </div>
-            <div class="detail-row">
-                <span class="detail-label"><i class="bi bi-clock"></i> Heure</span>
-                <span class="detail-value">{{ selectedDemande.heure }}</span>
-            </div>
-            <div class="detail-row">
-                <span class="detail-label"><i class="bi bi-info-circle"></i> Statut</span>
-                <span class="badge" [ngClass]="getStatutClass(selectedDemande.statut)">{{ selectedDemande.statut }}</span>
-            </div>
-        </div>
-        <div class="card-footer text-end">
-            <button class="btn btn-secondary" (click)="fermerDetail()">Fermer</button>
-        </div>
-    </div>
-</div>
+<!-- Composant modal partagé : Input demande / Output fermer -->
+<app-modal-detail
+    [demande]="selectedDemande"
+    (fermer)="fermerModal()">
+</app-modal-detail>

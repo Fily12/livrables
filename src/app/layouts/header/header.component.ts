@@ -18,10 +18,16 @@ export class HeaderComponent implements OnInit {
   constructor(private router: Router, private patientService: PatientService) {}
 
   ngOnInit(): void {
-    this.currentUser = this.patientService.getCurrentUser();
-    if (this.currentUser) {
-      this.userInitials = `${this.currentUser.prenom[0]}${this.currentUser.nom[0]}`;
-    }
+    this.patientService.getCurrentUser().subscribe(user => {
+      this.currentUser = user || null;
+      if (this.currentUser) {
+        this.userInitials = `${this.currentUser.prenom[0]}${this.currentUser.nom[0]}`;
+      }
+    });
+  }
+
+  goTo(path: string) {
+    this.router.navigate([path]);
   }
 
   logout() {
