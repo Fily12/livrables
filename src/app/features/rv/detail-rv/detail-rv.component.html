@@ -1,0 +1,157 @@
+<div class="container-fluid py-4" *ngIf="rv">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Détail du Rendez-vous</h1>
+        <a routerLink="/private/mes-rv" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Retour
+        </a>
+    </div>
+
+    <!-- En-tête RV -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-4">
+                <div class="rv-icon">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+                <div class="flex-grow-1">
+                    <h4 class="fw-bold mb-1">{{ rv.specialite }}</h4>
+                    <p class="text-muted mb-1"><i class="bi bi-person-badge"></i> {{ rv.medecin }}</p>
+                    <p class="text-muted mb-0">
+                        <i class="bi bi-calendar"></i> {{ rv.date | date:'dd/MM/yyyy' }}
+                        &nbsp;&nbsp;<i class="bi bi-clock"></i> {{ rv.heure }}
+                    </p>
+                </div>
+                <div class="d-flex flex-column gap-2">
+                    <span class="badge" [ngClass]="getStatutClass(rv.statut)">{{ rv.statut }}</span>
+                    <span class="badge type-badge">{{ rv.type }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Onglets -->
+    <div class="tabs-container mb-4">
+        <button class="tab-btn" [class.active]="activeTab === 'infos'" (click)="setTab('infos')">
+            <i class="bi bi-info-circle"></i> Informations
+        </button>
+        <button class="tab-btn" [class.active]="activeTab === 'consultation'" (click)="setTab('consultation')">
+            <i class="bi bi-clipboard-pulse"></i> Infos Consultation
+        </button>
+        <button class="tab-btn" [class.active]="activeTab === 'ordonnance'" (click)="setTab('ordonnance')">
+            <i class="bi bi-file-medical"></i> Ordonnance
+        </button>
+    </div>
+
+    <!-- Onglet Informations -->
+    <div class="card border-0 shadow-sm" *ngIf="activeTab === 'infos'">
+        <div class="card-body p-4">
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label"><i class="bi bi-stethoscope"></i> Spécialité</span>
+                    <span class="info-value">{{ rv.specialite }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label"><i class="bi bi-person-badge"></i> Médecin</span>
+                    <span class="info-value">{{ rv.medecin }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label"><i class="bi bi-calendar"></i> Date</span>
+                    <span class="info-value">{{ rv.date | date:'dd/MM/yyyy' }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label"><i class="bi bi-clock"></i> Heure</span>
+                    <span class="info-value">{{ rv.heure }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label"><i class="bi bi-tag"></i> Type</span>
+                    <span class="info-value">{{ rv.type }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label"><i class="bi bi-circle-fill"></i> Statut</span>
+                    <span class="badge" [ngClass]="getStatutClass(rv.statut)">{{ rv.statut }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Onglet Infos Consultation -->
+    <div class="card border-0 shadow-sm" *ngIf="activeTab === 'consultation'">
+        <div class="card-body p-4" *ngIf="rv.infosConsultation; else noConsultation">
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label"><i class="bi bi-clipboard2-pulse"></i> Diagnostic</span>
+                    <span class="info-value">{{ rv.infosConsultation.diagnostic }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label"><i class="bi bi-chat-text"></i> Observations</span>
+                    <span class="info-value">{{ rv.infosConsultation.observations }}</span>
+                </div>
+                <div class="info-item" *ngIf="rv.infosConsultation.tensionArterielle">
+                    <span class="info-label"><i class="bi bi-heart-pulse"></i> Tension artérielle</span>
+                    <span class="info-value">{{ rv.infosConsultation.tensionArterielle }}</span>
+                </div>
+                <div class="info-item" *ngIf="rv.infosConsultation.poids">
+                    <span class="info-label"><i class="bi bi-speedometer"></i> Poids</span>
+                    <span class="info-value">{{ rv.infosConsultation.poids }}</span>
+                </div>
+                <div class="info-item" *ngIf="rv.infosConsultation.temperature">
+                    <span class="info-label"><i class="bi bi-thermometer"></i> Température</span>
+                    <span class="info-value">{{ rv.infosConsultation.temperature }}</span>
+                </div>
+                <div class="info-item" *ngIf="rv.infosConsultation.prochainRv">
+                    <span class="info-label"><i class="bi bi-calendar-plus"></i> Prochain RV</span>
+                    <span class="info-value">{{ rv.infosConsultation.prochainRv | date:'dd/MM/yyyy' }}</span>
+                </div>
+            </div>
+        </div>
+        <ng-template #noConsultation>
+            <div class="card-body text-center py-5">
+                <i class="bi bi-clipboard-x fs-1 text-muted d-block mb-3"></i>
+                <p class="text-muted">Aucune information de consultation disponible</p>
+            </div>
+        </ng-template>
+    </div>
+
+    <!-- Onglet Ordonnance -->
+    <div class="card border-0 shadow-sm" *ngIf="activeTab === 'ordonnance'">
+        <div class="card-body p-4" *ngIf="rv.ordonnance; else noOrdonnance">
+            <div class="ordonnance-header mb-4">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="fw-bold">Ordonnance #{{ rv.ordonnance.id }}</h5>
+                        <p class="text-muted mb-0"><i class="bi bi-person-badge"></i> {{ rv.ordonnance.medecin }}</p>
+                    </div>
+                    <p class="text-muted"><i class="bi bi-calendar"></i> {{ rv.ordonnance.date | date:'dd/MM/yyyy' }}</p>
+                </div>
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Médicament</th>
+                        <th>Dosage</th>
+                        <th>Durée</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let med of rv.ordonnance.medicaments">
+                        <td><i class="bi bi-capsule text-primary"></i> {{ med.nom }}</td>
+                        <td>{{ med.dosage }}</td>
+                        <td>{{ med.duree }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <ng-template #noOrdonnance>
+            <div class="card-body text-center py-5">
+                <i class="bi bi-file-x fs-1 text-muted d-block mb-3"></i>
+                <p class="text-muted">Aucune ordonnance disponible pour ce rendez-vous</p>
+            </div>
+        </ng-template>
+    </div>
+</div>
+
+<div class="container-fluid py-4" *ngIf="!rv">
+    <div class="card border-0 shadow-sm text-center py-5">
+        <p class="text-muted">Chargement...</p>
+    </div>
+</div>

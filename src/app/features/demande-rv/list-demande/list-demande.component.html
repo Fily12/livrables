@@ -68,7 +68,7 @@
 
             <!-- Composant pagination partagé : Input/Output -->
             <app-pagination
-                [totalItems]="demandesFiltrees.length"
+                [totalItems]="allFiltered.length"
                 [itemsPerPage]="itemsPerPage"
                 [currentPage]="currentPage"
                 (pageChange)="onPageChange($event)">

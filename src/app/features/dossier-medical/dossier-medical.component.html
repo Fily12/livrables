@@ -1,0 +1,123 @@
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Mon Dossier Médical</h1>
+        <a routerLink="/private/dash" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Retour
+        </a>
+    </div>
+
+    <div *ngIf="dossier">
+        <!-- Résumé médical -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4 text-center">
+                        <div class="blood-icon mx-auto mb-3">
+                            <i class="bi bi-droplet-fill"></i>
+                        </div>
+                        <h6 class="text-muted mb-1">Groupe Sanguin</h6>
+                        <h2 class="fw-800 gradient-text">{{ dossier.groupeSanguin }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h6 class="section-title"><i class="bi bi-exclamation-triangle"></i> Allergies</h6>
+                        <div class="tags-container">
+                            <span class="tag tag-danger" *ngFor="let allergie of dossier.allergies">
+                                {{ allergie }}
+                            </span>
+                            <span class="text-muted small" *ngIf="dossier.allergies.length === 0">Aucune allergie connue</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h6 class="section-title"><i class="bi bi-clock-history"></i> Antécédents</h6>
+                        <div class="tags-container">
+                            <span class="tag tag-warning" *ngFor="let ant of dossier.antecedents">
+                                {{ ant }}
+                            </span>
+                            <span class="text-muted small" *ngIf="dossier.antecedents.length === 0">Aucun antécédent</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Onglets -->
+        <div class="tabs-container mb-4">
+            <button class="tab-btn" [class.active]="activeTab === 'resume'" (click)="setTab('resume')">
+                <i class="bi bi-clipboard2-pulse"></i> Résumé
+            </button>
+            <button class="tab-btn" [class.active]="activeTab === 'historique'" (click)="setTab('historique')">
+                <i class="bi bi-calendar-check"></i> Historique RV ({{ rvRealises.length }})
+            </button>
+        </div>
+
+        <!-- Résumé -->
+        <div class="card border-0 shadow-sm" *ngIf="activeTab === 'resume'">
+            <div class="card-body p-4">
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <span class="stat-number">{{ rendezVous.length }}</span>
+                        <span class="stat-label">Total RV</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number text-success">{{ rvRealises.length }}</span>
+                        <span class="stat-label">RV Réalisés</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number text-warning">{{ dossier.allergies.length }}</span>
+                        <span class="stat-label">Allergies</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number text-info">{{ dossier.antecedents.length }}</span>
+                        <span class="stat-label">Antécédents</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historique -->
+        <div class="card border-0 shadow-sm" *ngIf="activeTab === 'historique'">
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Spécialité</th>
+                                <th>Médecin</th>
+                                <th>Type</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let rv of rendezVous; trackBy: trackByRv">
+                                <td>{{ rv.date | date:'dd/MM/yyyy' }}</td>
+                                <td>{{ rv.specialite }}</td>
+                                <td>{{ rv.medecin }}</td>
+                                <td>{{ rv.type }}</td>
+                                <td><span class="badge" [ngClass]="getStatutClass(rv.statut)">{{ rv.statut }}</span></td>
+                                <td>
+                                    <a [routerLink]="['/private/rv', rv.id]" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i> Voir
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm text-center py-5" *ngIf="!dossier">
+        <p class="text-muted">Chargement du dossier médical...</p>
+    </div>
+</div>
