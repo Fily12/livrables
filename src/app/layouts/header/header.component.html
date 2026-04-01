@@ -11,7 +11,7 @@
             <i class="bi bi-speedometer2"></i>
             <span>Tableau de bord</span>
         </a>
-        <a class="nav-item" href="#">
+        <a class="nav-item" routerLink="/private/create-patient" routerLinkActive="active">
             <i class="bi bi-person-plus"></i>
             <span>Nouveau Patient</span>
         </a>
@@ -32,11 +32,14 @@
     <div class="sidebar-footer">
         <div class="user-menu">
             <button class="user-btn" type="button" data-bs-toggle="dropdown">
-                <i class="bi bi-person-circle"></i>
-                <span>Patient</span>
+                <div class="user-avatar">{{ userInitials }}</div>
+                <div class="user-info">
+                    <span class="user-name">{{ currentUser?.prenom }} {{ currentUser?.nom }}</span>
+                    <span class="user-role">Patient</span>
+                </div>
             </button>
             <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="#"><i class="bi bi-people"></i> Mes Informations</a></li>
+                <li><a class="dropdown-item" routerLink="/private/patient"><i class="bi bi-person-lines-fill"></i> Mes Informations</a></li>
                 <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> Paramètres</a></li>
                 <li><hr class="dropdown-divider"></li>
                 <li><a class="dropdown-item" (click)="logout()"><i class="bi bi-box-arrow-right"></i> Déconnexion</a></li>
@@ -44,4 +47,3 @@
         </div>
     </div>
 </aside>
-

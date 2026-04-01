@@ -1,0 +1,157 @@
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Nouveau Patient</h1>
+        <a routerLink="/private/dash" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Retour
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-person-plus"></i> Informations du patient</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label"><i class="bi bi-person"></i> Nom</label>
+                                <input type="text" class="form-control" formControlName="nom"
+                                    [class.is-invalid]="isInvalid('nom')" placeholder="Entrez le nom">
+                                <div class="invalid-feedback" *ngIf="isInvalid('nom')">
+                                    <span *ngIf="patientForm.get('nom')?.errors?.['required']">Le nom est requis</span>
+                                    <span *ngIf="patientForm.get('nom')?.errors?.['minlength']">Minimum 2 caractères</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label"><i class="bi bi-person"></i> Prénom</label>
+                                <input type="text" class="form-control" formControlName="prenom"
+                                    [class.is-invalid]="isInvalid('prenom')" placeholder="Entrez le prénom">
+                                <div class="invalid-feedback" *ngIf="isInvalid('prenom')">
+                                    <span *ngIf="patientForm.get('prenom')?.errors?.['required']">Le prénom est requis</span>
+                                    <span *ngIf="patientForm.get('prenom')?.errors?.['minlength']">Minimum 2 caractères</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label"><i class="bi bi-envelope"></i> Email</label>
+                            <input type="email" class="form-control" formControlName="email"
+                                [class.is-invalid]="isInvalid('email')" placeholder="exemple@email.com">
+                            <div class="invalid-feedback" *ngIf="isInvalid('email')">
+                                <span *ngIf="patientForm.get('email')?.errors?.['required']">L'email est requis</span>
+                                <span *ngIf="patientForm.get('email')?.errors?.['email']">Email invalide</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label"><i class="bi bi-phone"></i> Téléphone</label>
+                            <input type="tel" class="form-control" formControlName="telephone"
+                                [class.is-invalid]="isInvalid('telephone')" placeholder="+221 77 000 00 00">
+                            <div class="invalid-feedback" *ngIf="isInvalid('telephone')">
+                                Le téléphone est requis
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label"><i class="bi bi-calendar"></i> Date de naissance</label>
+                            <input type="date" class="form-control" formControlName="dateNaissance"
+                                [class.is-invalid]="isInvalid('dateNaissance')">
+                            <div class="invalid-feedback" *ngIf="isInvalid('dateNaissance')">
+                                La date de naissance est requise
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label"><i class="bi bi-geo-alt"></i> Adresse</label>
+                            <textarea class="form-control" formControlName="adresse" rows="3"
+                                [class.is-invalid]="isInvalid('adresse')" placeholder="Entrez l'adresse"></textarea>
+                            <div class="invalid-feedback" *ngIf="isInvalid('adresse')">
+                                L'adresse est requise
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label"><i class="bi bi-person-badge"></i> Nom d'utilisateur</label>
+                                <input type="text" class="form-control" formControlName="username"
+                                    [class.is-invalid]="isInvalid('username')" placeholder="Nom d'utilisateur">
+                                <div class="invalid-feedback" *ngIf="isInvalid('username')">
+                                    Le nom d'utilisateur est requis
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label"><i class="bi bi-lock"></i> Mot de passe</label>
+                                <input type="password" class="form-control" formControlName="password"
+                                    [class.is-invalid]="isInvalid('password')" placeholder="Mot de passe">
+                                <div class="invalid-feedback" *ngIf="isInvalid('password')">
+                                    <span *ngIf="patientForm.get('password')?.errors?.['required']">Le mot de passe est requis</span>
+                                    <span *ngIf="patientForm.get('password')?.errors?.['minlength']">Minimum 6 caractères</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-success" *ngIf="successMessage">
+                            <i class="bi bi-check-circle"></i> {{ successMessage }}
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-3 mt-2">
+                            <button type="button" class="btn btn-secondary" (click)="resetForm()">
+                                <i class="bi bi-arrow-counterclockwise"></i> Réinitialiser
+                            </button>
+                            <button type="submit" class="btn btn-primary" [disabled]="patientForm.invalid">
+                                <i class="bi bi-check-circle"></i> Créer le patient
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aide -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm info-card">
+                <div class="card-body p-4">
+                    <h5 class="card-title"><i class="bi bi-info-circle"></i> Informations</h5>
+                    <p class="text-muted small">Remplissez tous les champs pour créer un nouveau patient.</p>
+                    <hr>
+                    <div class="validation-status">
+                        <div class="status-item" [class.valid]="!patientForm.get('nom')?.errors">
+                            <i class="bi" [class.bi-check-circle-fill]="!patientForm.get('nom')?.errors"
+                               [class.bi-circle]="patientForm.get('nom')?.errors"></i> Nom
+                        </div>
+                        <div class="status-item" [class.valid]="!patientForm.get('prenom')?.errors">
+                            <i class="bi" [class.bi-check-circle-fill]="!patientForm.get('prenom')?.errors"
+                               [class.bi-circle]="patientForm.get('prenom')?.errors"></i> Prénom
+                        </div>
+                        <div class="status-item" [class.valid]="!patientForm.get('email')?.errors">
+                            <i class="bi" [class.bi-check-circle-fill]="!patientForm.get('email')?.errors"
+                               [class.bi-circle]="patientForm.get('email')?.errors"></i> Email
+                        </div>
+                        <div class="status-item" [class.valid]="!patientForm.get('telephone')?.errors">
+                            <i class="bi" [class.bi-check-circle-fill]="!patientForm.get('telephone')?.errors"
+                               [class.bi-circle]="patientForm.get('telephone')?.errors"></i> Téléphone
+                        </div>
+                        <div class="status-item" [class.valid]="!patientForm.get('dateNaissance')?.errors">
+                            <i class="bi" [class.bi-check-circle-fill]="!patientForm.get('dateNaissance')?.errors"
+                               [class.bi-circle]="patientForm.get('dateNaissance')?.errors"></i> Date de naissance
+                        </div>
+                        <div class="status-item" [class.valid]="!patientForm.get('adresse')?.errors">
+                            <i class="bi" [class.bi-check-circle-fill]="!patientForm.get('adresse')?.errors"
+                               [class.bi-circle]="patientForm.get('adresse')?.errors"></i> Adresse
+                        </div>
+                        <div class="status-item" [class.valid]="!patientForm.get('username')?.errors">
+                            <i class="bi" [class.bi-check-circle-fill]="!patientForm.get('username')?.errors"
+                               [class.bi-circle]="patientForm.get('username')?.errors"></i> Nom d'utilisateur
+                        </div>
+                        <div class="status-item" [class.valid]="!patientForm.get('password')?.errors">
+                            <i class="bi" [class.bi-check-circle-fill]="!patientForm.get('password')?.errors"
+                               [class.bi-circle]="patientForm.get('password')?.errors"></i> Mot de passe
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
