@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -16,9 +16,15 @@ import { AppValidators } from '../../../shared/validators/app.validators';
 export class CreatePatientComponent implements OnDestroy {
   patientForm: FormGroup;
   successMessage = '';
+  errorMessage = '';
   private sub!: Subscription;
 
-  constructor(private fb: FormBuilder, private patientService: PatientService, private router: Router) {
+  // Injection de dépendance via constructeur
+  constructor(
+    private fb: FormBuilder,
+    private patientService: PatientService,
+    private router: Router
+  ) {
     this.patientForm = this.fb.group({
       nom:           ['', [Validators.required, AppValidators.nom()]],
       prenom:        ['', [Validators.required, AppValidators.nom()]],
@@ -56,10 +62,16 @@ export class CreatePatientComponent implements OnDestroy {
   onSubmit(): void {
     if (this.patientForm.valid) {
       const { password, ...patientData } = this.patientForm.value;
-      // Observable : appel service
-      this.patientService.create(patientData);
-      this.successMessage = 'Patient créé avec succès !';
-      setTimeout(() => this.router.navigate(['/private/dash']), 2000);
+      // Appel HTTP via observable
+      this.sub = this.patientService.create(patientData).subscribe({
+        next: () => {
+          this.successMessage = 'Patient créé avec succès !';
+          setTimeout(() => this.router.navigate(['/private/dash']), 2000);
+        },
+        error: () => {
+          this.errorMessage = 'Erreur lors de la création du patient.';
+        }
+      });
     } else {
       this.patientForm.markAllAsTouched();
     }
@@ -68,5 +80,6 @@ export class CreatePatientComponent implements OnDestroy {
   resetForm(): void {
     this.patientForm.reset();
     this.successMessage = '';
+    this.errorMessage = '';
   }
 }

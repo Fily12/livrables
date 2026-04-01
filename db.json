@@ -1,0 +1,75 @@
+{
+  "patients": [
+    {
+      "id": 1,
+      "nom": "Diallo",
+      "prenom": "Fily",
+      "email": "fily@medicare.com",
+      "telephone": "+221 77 000 00 00",
+      "dateNaissance": "1995-05-15",
+      "adresse": "Dakar, Sénégal",
+      "username": "Fily"
+    },
+    {
+      "id": 2,
+      "nom": "Ndiaye",
+      "prenom": "Aminata",
+      "email": "aminata@medicare.com",
+      "telephone": "+221 76 111 11 11",
+      "dateNaissance": "1990-08-20",
+      "adresse": "Thiès, Sénégal",
+      "username": "Aminata"
+    }
+  ],
+  "demandes": [
+    {
+      "id": 1,
+      "specialite": "Cardiologue",
+      "dateDemande": "2024-01-25",
+      "heure": "14:30",
+      "statut": "En attente"
+    },
+    {
+      "id": 2,
+      "specialite": "Dermatologue",
+      "dateDemande": "2024-01-20",
+      "heure": "10:00",
+      "statut": "Accepté"
+    },
+    {
+      "id": 3,
+      "specialite": "Médecin Généraliste",
+      "dateDemande": "2024-01-18",
+      "heure": "16:00",
+      "statut": "Refusé"
+    },
+    {
+      "id": 4,
+      "specialite": "Cardiologue",
+      "dateDemande": "2024-02-01",
+      "heure": "09:00",
+      "statut": "En attente"
+    },
+    {
+      "id": 5,
+      "specialite": "Dermatologue",
+      "dateDemande": "2024-02-05",
+      "heure": "11:30",
+      "statut": "Accepté"
+    },
+    {
+      "id": 6,
+      "specialite": "Médecin Généraliste",
+      "dateDemande": "2024-02-10",
+      "heure": "15:00",
+      "statut": "En attente"
+    },
+    {
+      "id": 7,
+      "specialite": "Cardiologue",
+      "dateDemande": "2024-02-15",
+      "heure": "08:30",
+      "statut": "Refusé"
+    }
+  ]
+}

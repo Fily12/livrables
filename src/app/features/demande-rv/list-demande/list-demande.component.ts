@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Subscription } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { DemandeListRv, StatutDemande } from '../../../models/demande.model';
 import { DemandeService } from '../../../services/demande.service';
 import { PaginationComponent } from '../../../shared/components/pagination/pagination.component';
@@ -17,21 +17,35 @@ import { ModalDetailComponent } from '../../../shared/components/modal-detail/mo
 })
 export class ListDemandeComponent implements OnInit, OnDestroy {
 
-  allDemandes: DemandeListRv[] = [];
-  filtreStatut: string = '';
-  filtreSpecialite: string = '';
-  currentPage: number = 1;
-  itemsPerPage: number = 3;
+  // Filtre observable (pipe depuis le service)
+  demandesFiltrees$!: Observable<DemandeListRv[]>;
+
+  // Pagination locale
+  allFiltered: DemandeListRv[] = [];
+  currentPage = 1;
+  itemsPerPage = 3;
   selectedDemande: DemandeListRv | null = null;
+
+  // Valeurs des filtres (two-way binding)
+  filtreStatut = '';
+  filtreSpecialite = '';
 
   private sub!: Subscription;
 
+  // Injection de dépendance via constructeur
   constructor(private demandeService: DemandeService) {}
 
   ngOnInit(): void {
-    // Observable subscription
-    this.sub = this.demandeService.getAll().subscribe(data => {
-      this.allDemandes = data;
+    // Chargement initial
+    this.demandeService.getAll().subscribe();
+
+    // Filtre observable : le service gère le combineLatest
+    this.demandesFiltrees$ = this.demandeService.getFiltered();
+
+    // Subscription pour la pagination
+    this.sub = this.demandesFiltrees$.subscribe(data => {
+      this.allFiltered = data;
+      this.currentPage = 1;
     });
   }
 
@@ -39,34 +53,28 @@ export class ListDemandeComponent implements OnInit, OnDestroy {
     this.sub.unsubscribe();
   }
 
-  get demandesFiltrees(): DemandeListRv[] {
-    return this.allDemandes.filter(d => {
-      const matchStatut = this.filtreStatut ? d.statut === this.filtreStatut : true;
-      const matchSpecialite = this.filtreSpecialite ? d.specialite === this.filtreSpecialite : true;
-      return matchStatut && matchSpecialite;
-    });
-  }
-
   get demandesPaginees(): DemandeListRv[] {
     const start = (this.currentPage - 1) * this.itemsPerPage;
-    return this.demandesFiltrees.slice(start, start + this.itemsPerPage);
+    return this.allFiltered.slice(start, start + this.itemsPerPage);
   }
 
-  // Communication parent → enfant via EventEmitter (pageChange)
+  // Filtre : délègue au service (Observable mis à jour automatiquement)
+  onFiltreStatutChange(): void {
+    this.demandeService.setFiltreStatut(this.filtreStatut);
+  }
+
+  onFiltreSpecialiteChange(): void {
+    this.demandeService.setFiltreSpecialite(this.filtreSpecialite);
+  }
+
   onPageChange(page: number): void {
     this.currentPage = page;
   }
 
-  onFiltreChange(): void {
-    this.currentPage = 1;
-  }
-
-  // Communication parent → enfant (Input demande)
   voirDemande(demande: DemandeListRv): void {
     this.selectedDemande = demande;
   }
 
-  // Communication enfant → parent via EventEmitter (fermer)
   fermerModal(): void {
     this.selectedDemande = null;
   }
@@ -74,8 +82,8 @@ export class ListDemandeComponent implements OnInit, OnDestroy {
   getStatutClass(statut: StatutDemande): string {
     switch (statut) {
       case StatutDemande.EN_ATTENTE: return 'bg-warning';
-      case StatutDemande.ACCEPTE: return 'bg-success';
-      case StatutDemande.REFUSE: return 'bg-danger';
+      case StatutDemande.ACCEPTE:    return 'bg-success';
+      case StatutDemande.REFUSE:     return 'bg-danger';
       default: return '';
     }
   }

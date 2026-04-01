@@ -1,26 +1,81 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, Observable, combineLatest } from 'rxjs';
+import { map, tap } from 'rxjs/operators';
 import { DemandeListRv, StatutDemande } from '../models/demande.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class DemandeService {
 
-  private demandes$ = new BehaviorSubject<DemandeListRv[]>([
-    { id: 1, specialite: 'Cardiologue',         dateDemande: new Date('2024-01-25'), heure: '14:30', statut: StatutDemande.EN_ATTENTE },
-    { id: 2, specialite: 'Dermatologue',         dateDemande: new Date('2024-01-20'), heure: '10:00', statut: StatutDemande.ACCEPTE },
-    { id: 3, specialite: 'Médecin Généraliste',  dateDemande: new Date('2024-01-18'), heure: '16:00', statut: StatutDemande.REFUSE },
-    { id: 4, specialite: 'Cardiologue',          dateDemande: new Date('2024-02-01'), heure: '09:00', statut: StatutDemande.EN_ATTENTE },
-    { id: 5, specialite: 'Dermatologue',         dateDemande: new Date('2024-02-05'), heure: '11:30', statut: StatutDemande.ACCEPTE },
-    { id: 6, specialite: 'Médecin Généraliste',  dateDemande: new Date('2024-02-10'), heure: '15:00', statut: StatutDemande.EN_ATTENTE },
-    { id: 7, specialite: 'Cardiologue',          dateDemande: new Date('2024-02-15'), heure: '08:30', statut: StatutDemande.REFUSE },
-  ]);
+  // Injection de dépendance moderne
+  private http = inject(HttpClient);
+  private apiUrl = `${environment.apiUrl}/demandes`;
 
-  getAll(): Observable<DemandeListRv[]> {
-    return this.demandes$.asObservable();
+  // Cache local
+  private demandes$ = new BehaviorSubject<DemandeListRv[]>([]);
+
+  // Filtres observables
+  private filtreStatut$    = new BehaviorSubject<string>('');
+  private filtreSpecialite$ = new BehaviorSubject<string>('');
+
+  constructor() {
+    // Chargement initial depuis la fake API
+    this.http.get<DemandeListRv[]>(this.apiUrl).pipe(
+      tap(demandes => this.demandes$.next(demandes))
+    ).subscribe();
   }
 
-  create(demande: Omit<DemandeListRv, 'id'>): void {
-    const current = this.demandes$.getValue();
-    this.demandes$.next([...current, { ...demande, id: current.length + 1 }]);
+  // Filtre avec Observable (combineLatest sur 3 sources)
+  getFiltered(): Observable<DemandeListRv[]> {
+    return combineLatest([
+      this.demandes$,
+      this.filtreStatut$,
+      this.filtreSpecialite$
+    ]).pipe(
+      map(([demandes, statut, specialite]) =>
+        demandes.filter(d => {
+          const matchStatut    = statut    ? d.statut     === statut    : true;
+          const matchSpecialite = specialite ? d.specialite === specialite : true;
+          return matchStatut && matchSpecialite;
+        })
+      )
+    );
+  }
+
+  setFiltreStatut(statut: string): void {
+    this.filtreStatut$.next(statut);
+  }
+
+  setFiltreSpecialite(specialite: string): void {
+    this.filtreSpecialite$.next(specialite);
+  }
+
+  getAll(): Observable<DemandeListRv[]> {
+    return this.http.get<DemandeListRv[]>(this.apiUrl).pipe(
+      tap(demandes => this.demandes$.next(demandes))
+    );
+  }
+
+  getById(id: number): Observable<DemandeListRv> {
+    return this.http.get<DemandeListRv>(`${this.apiUrl}/${id}`);
+  }
+
+  create(demande: Omit<DemandeListRv, 'id'>): Observable<DemandeListRv> {
+    return this.http.post<DemandeListRv>(this.apiUrl, demande).pipe(
+      tap(newDemande => {
+        const current = this.demandes$.getValue();
+        this.demandes$.next([...current, newDemande]);
+      })
+    );
+  }
+
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`).pipe(
+      tap(() => {
+        const current = this.demandes$.getValue();
+        this.demandes$.next(current.filter(d => d.id !== id));
+      })
+    );
   }
 }

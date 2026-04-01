@@ -12,7 +12,7 @@
             <div class="row g-3">
                 <div class="col-md-6">
                     <label class="form-label">Filtrer par statut</label>
-                    <select class="form-select" [(ngModel)]="filtreStatut" (change)="onFiltreChange()">
+                    <select class="form-select" [(ngModel)]="filtreStatut" (change)="onFiltreStatutChange()">
                         <option value="">Tous les statuts</option>
                         <option value="En attente">En attente</option>
                         <option value="Accepté">Accepté</option>
@@ -21,7 +21,7 @@
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Filtrer par spécialité</label>
-                    <select class="form-select" [(ngModel)]="filtreSpecialite" (change)="onFiltreChange()">
+                    <select class="form-select" [(ngModel)]="filtreSpecialite" (change)="onFiltreSpecialiteChange()">
                         <option value="">Toutes les spécialités</option>
                         <option value="Médecin Généraliste">Médecin Généraliste</option>
                         <option value="Cardiologue">Cardiologue</option>
